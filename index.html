@@ -3,67 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIEVIN CONNECT</title>
+<title>LIEVIN CONNECT - La Vraie Version</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#020617;color:white}
-.phone{max-width:420px;margin:auto;min-height:100vh;background:radial-gradient(circle at top,#1e1b4b 0%,#0f172a 60%,#020617 100%);display:flex;flex-direction:column;padding-bottom:75px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:15px}
-.logo{font-weight:900;font-size:20px}.logo span{color:#f97316}
-.lang{background:#1e293b;border:1px solid #334155;color:white;padding:6px 10px;border-radius:20px}
-.hero{text-align:center;padding:10px 20px}
-.lc{font-size:110px;font-weight:900;line-height:1;background:linear-gradient(180deg,#f97316,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-h1{font-size:32px}h1 span{color:#ef4444}
-.card{background:white;color:#111;border-radius:22px;padding:20px;margin:15px}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
+body{background:#05010f;color:white}
+.phone{max-width:420px;margin:auto;min-height:100vh;background:#0a0620;display:flex;flex-direction:column;position:relative;padding-bottom:75px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px}
+.logo{font-weight:900;font-size:18px}.logo span{color:#f97316}
 .btn{width:100%;padding:14px;border:none;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;margin:7px 0}
 .btn-blue{background:linear-gradient(90deg,#3b82f6,#ec4899);color:white}
-.btn-dark{background:#0f172a;color:white;border:1px solid #334155}
+.btn-dark{background:transparent;color:white;border:1px solid #666}
 .btn-green{background:#22c55e;color:white}
-.btn-outline{background:white;color:#111;border:1px solid #ddd}
-.post{background:white;color:#111;border-radius:18px;padding:15px;margin:12px}
-.avatar{width:90px;height:90px;border-radius:50%;border:3px solid #f97316;object-fit:cover}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#0f172a;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
-.bottom button{background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer}
-.hidden{display:none}.pill{background:#1e293b;padding:7px 12px;border-radius:20px;font-size:12px;display:inline-block;margin:3px}
-.premium{background:linear-gradient(180deg,#f59e0b,#ef4444);border-radius:20px;padding:18px;margin:12px;color:white}
-.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-.langs button{background:rgba(255,255,255,.15);border:1px solid white;color:white;padding:6px 10px;border-radius:20px;font-size:12px}
+.btn-outline{background:white;color:#111}
+.card{background:white;color:#111;border-radius:22px;padding:18px;margin:12px}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.hidden{display:none}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#0a0620;border-top:1px solid #222;display:flex;justify-content:space-around;padding:8px 0;z-index:99}
+.bottom button{background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer}
+.bottom button.active{color:white}
+.story-row{display:flex;gap:10px;overflow-x:auto;padding:10px 12px}
+.story{flex:0 0 68px;text-align:center}
+.story img{width:62px;height:62px;border-radius:50%;border:3px solid #f97316;object-fit:cover}
+.story .add{width:62px;height:62px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px dashed #666}
+.post{background:white;color:#111;border-radius:18px;padding:14px;margin:10px 12px}
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.cover{height:150px;background:linear-gradient(180deg,#ff6a00,#ff0055,#3b82f6);position:relative;border-radius:0 0 20px 20px}
+.cover img{width:100%;height:100%;object-fit:cover;border-radius:0 0 20px 20px}
+.profile-pic{width:110px;height:110px;border-radius:50%;border:4px solid white;object-fit:cover;position:absolute;left:50%;transform:translateX(-50%);bottom:-45px}
+.msg{display:flex;gap:10px;align-items:center;background:white;color:#111;border-radius:14px;padding:10px;margin:8px 12px}
+.msg img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.badge{background:#ef4444;color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;margin-left:auto}
+.call{background:white;color:#111;border-radius:14px;padding:12px;margin:8px 12px;display:flex;align-items:center;gap:10px}
+.premium-card{background:linear-gradient(180deg,#111,#f97316,#ef4444);border-radius:20px;padding:18px;margin:12px}
 .lock{background:#fef3c7;color:#92400e;border-radius:12px;padding:10px;text-align:center;font-size:13px;margin:10px 0}
+.tab{display:flex;gap:6px;padding:0 12px;margin:8px 0}
+.tab button{background:#1e293b;color:white;border:none;padding:7px 12px;border-radius:20px;font-size:12px}
+.tab button.on{background:white;color:black}
 </style>
 </head>
 <body>
-<div class="phone" id="screen-splash">
-<div class="top"><div class="logo">LIEVIN <span>CONNECT</span> 👑</div><select class="lang"><option>Français</option><option>Swahili</option><option>Lingala</option><option>English</option></select></div>
-<div class="hero"><div style="font-size:35px">👑</div><div class="lc">LC</div><h1>LIEVIN <span>CONNECT</span></h1><p style="opacity:.8;font-size:14px">Connecte le monde.<br>Partage tes moments.</p><div style="margin-top:10px"><span class="pill">💬 Messages</span><span class="pill">📸 Photos</span><span class="pill">🎥 Vidéos</span><span class="pill">👥 Amis</span></div></div>
-<div class="card"><h2 style="text-align:center">Bienvenue ! 👋</h2><div class="lock">🔒 Connexion obligatoire<br>Crée un vrai compte pour entrer. Pas de faux compte.</div><button class="btn btn-blue" onclick="showScreen('login')">Se connecter</button><button class="btn btn-dark" onclick="showScreen('signup')">Créer un compte</button></div>
-<div class="langs"><button>Français</button><button>Swahili</button><button>Lingala</button><button>English</button></div>
+<!-- 1. SPLASH COMME TA PHOTO -->
+<div class="phone" id="screen-splash" style="background:linear-gradient(180deg,#0a0620,#1e1b4b,#ff6a00);text-align:center;justify-content:flex-end;padding:25px">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
+<div style="font-size:70px">👥</div>
+<div style="font-size:90px;font-weight:900;line-height:0.9">LC<span style="color:#f97316">🌍</span></div>
+<div style="font-size:32px;font-weight:900">LIEVIN<br><span style="color:#f97316">CONNECT</span></div>
+<p style="margin-top:10px;opacity:.9">Connecte le monde.<br>Partage tes moments.</p>
+<div style="font-size:70px;margin:15px 0">🌍</div>
 </div>
-<div class="phone hidden" id="screen-login">
-<div class="top"><div class="logo">LIEVIN <span>CONNECT</span></div><button class="lang" onclick="showScreen('splash')">← Retour</button></div>
-<div class="hero"><div style="font-size:30px">👑</div><div class="lc" style="font-size:70px">LC</div><h2>Bienvenue !</h2><p style="opacity:.8">Connecte-toi pour continuer</p></div>
-<div class="card"><input type="email" id="loginEmail" placeholder="Email ou numéro de téléphone"><input type="password" id="loginPass" placeholder="Mot de passe"><button class="btn btn-blue" onclick="doLogin()">Se connecter</button><p style="text-align:center;font-size:12px;color:#888">Mot de passe oublié ?</p><button class="btn btn-outline">G Google</button><button class="btn btn-dark" onclick="showScreen('signup')">Créer un compte</button><p id="loginMsg" style="text-align:center;color:red"></p></div>
+<button class="btn btn-blue" onclick="showScreen('login')">Commencer</button>
+<button class="btn btn-dark" onclick="showScreen('login')">Se connecter</button>
 </div>
-<div class="phone hidden" id="screen-signup">
-<div class="top"><div class="logo">LIEVIN <span>CONNECT</span></div><button class="lang" onclick="showScreen('splash')">← Retour</button></div>
-<div class="card" style="margin-top:30px"><h2 style="text-align:center">Créer ton vrai compte</h2><div class="lock">🔒 Seuls les vrais comptes entrent</div><input type="text" id="signName" placeholder="Ton vrai nom"><input type="email" id="signEmail" placeholder="Ton vrai email"><input type="password" id="signPass" placeholder="Mot de passe (6+ caractères)"><button class="btn btn-green" onclick="doSignup()">Créer mon compte ✅</button><button class="btn btn-outline" onclick="showScreen('login')">J'ai déjà un compte</button><p id="signMsg" style="text-align:center;color:red"></p></div>
+
+<!-- 2. LOGIN COMME TA PHOTO -->
+<div class="phone hidden" id="screen-login" style="background:linear-gradient(180deg,#ff8a00,#ff0055,#1e1b4b);text-align:center">
+<div style="padding:30px 20px 10px"><div style="font-size:30px">👑</div><div style="font-size:60px;font-weight:900">LC</div><h2>LIEVIN CONNECT</h2><p>Bienvenue !<br>Connecte-toi pour continuer</p></div>
+<div class="card" style="margin-top:15px"><input type="email" id="loginEmail" placeholder="📧 Email ou numéro de téléphone"><input type="password" id="loginPass" placeholder="🔒 Mot de passe"><button class="btn btn-blue" onclick="doLogin()">Se connecter</button><p style="text-align:center;font-size:12px;color:#888">Mot de passe oublié ?</p><p style="text-align:center">ou</p><button class="btn btn-outline">G Google &nbsp; 🍎 Apple</button><button class="btn btn-dark" style="border:1px solid #ddd;color:#111" onclick="showScreen('signup')">Créer un compte</button><p id="loginMsg" style="text-align:center;color:red;font-size:13px"></p></div>
 </div>
+
+<!-- 3. SIGNUP -->
+<div class="phone hidden" id="screen-signup" style="background:linear-gradient(180deg,#0a0620,#1e1b4b)">
+<div class="top"><div class="logo">LIEVIN <span>CONNECT</span></div><button onclick="showScreen('splash')" style="background:#1e293b;color:white;border:none;padding:6px 12px;border-radius:20px">← Retour</button></div>
+<div class="card" style="margin-top:20px"><h2 style="text-align:center">Créer ton vrai compte</h2><div class="lock">🔒 Seuls les vrais comptes entrent</div><input type="text" id="signName" placeholder="Ton vrai nom - ex: Lievin Njinga"><input type="email" id="signEmail" placeholder="Ton vrai email"><input type="password" id="signPass" placeholder="Mot de passe (6+ caractères)"><button class="btn btn-green" onclick="doSignup()">Créer mon compte ✅</button><button class="btn btn-outline" onclick="showScreen('login')">J'ai déjà un compte</button><p id="signMsg" style="text-align:center;color:red"></p></div>
+</div>
+
+<!-- 4. FEED COMME TA PHOTO -->
 <div class="phone hidden" id="screen-feed">
-<div class="top"><div class="logo">LIEVIN <span>CONNECT</span> 🔍 🔔</div><button class="lang" onclick="logout()">Déconnexion</button></div>
-<div class="card"><input type="text" id="postText" placeholder="Quoi de neuf ?"><button class="btn btn-blue" onclick="addPost()">Publier</button></div>
-<div id="posts"><div class="post" style="text-align:center;color:#888">Aucune publication pour le moment.<br>Sois le premier à publier ! 🚀<br>Seuls les vrais comptes publient ici.</div></div>
+<div class="top"><div class="logo">LIEVIN <span>CONNECT</span></div><div>🔍 🔔 <button onclick="logout()" style="background:#1e293b;color:white;border:none;padding:6px 10px;border-radius:20px">Déconnexion</button></div></div>
+<div class="story-row">
+<div class="story"><div class="add">+</div><div style="font-size:11px">Ajouter<br>une story</div></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div style="font-size:11px">Sarah</div></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div style="font-size:11px">Junior</div></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"><div style="font-size:11px">Merveille</div></div>
+<div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc4ad15f0?w=200"><div style="font-size:11px">Grâce</div></div>
 </div>
+<div class="card" style="padding:12px"><div style="display:flex;gap:10px;align-items:center"><img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><input type="text" id="postText" placeholder="Quoi de neuf ?" style="margin:0"></div><div style="display:flex;gap:10px;margin-top:10px;font-size:13px"><span>📸 Photo</span><span>🎥 Vidéo</span><span>😊 Humeur</span></div><button class="btn btn-blue" onclick="addPost()">Publier</button></div>
+<div id="posts"></div>
+<div class="post"><div style="display:flex;gap:10px;align-items:center"><img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><div><b>Lievin Njinga ✅</b><br><span style="font-size:12px;color:#666">Il y a 2h • 🌍</span></div></div><p style="margin:10px 0">Ensemble, construisons un monde meilleur avec LIEVIN CONNECT 🌍👑</p><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600" style="width:100%;border-radius:12px;height:220px;object-fit:cover"><p style="margin-top:10px">❤️ 842 &nbsp; 💬 120 &nbsp; ↗️ Partager</p></div>
+</div>
+
+<!-- 5. PROFILE COMME TA PHOTO -->
 <div class="phone hidden" id="screen-profile">
-<div class="top"><button class="lang" onclick="showScreen('feed')">← Retour</button><div class="logo">Profil</div><span>⚙️</span></div>
-<div style="text-align:center;padding:20px"><img src="https://via.placeholder.com/100" class="avatar"><h2 id="profileName">Ton Nom 👑</h2><p>@TonCompte • Rêver • Créer • Partager • Réussir</p><div style="display:flex;justify-content:center;gap:20px;margin:12px 0"><div><b>0</b><br>Publications</div><div><b>0</b><br>Abonnés</div><div><b>0</b><br>Abonnements</div></div></div>
-<div class="premium"><h3>👑 Passe Premium</h3><p>Profil vérifié • Plus de visibilité • Vidéos longues • Support prioritaire</p><button class="btn" style="background:#22c55e;color:white;margin-top:10px">Passer en Premium 👑</button><p style="margin-top:10px">💚 Rejoindre notre communauté WhatsApp</p></div>
+<div class="cover"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"><img class="profile-pic" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300"></div>
+<div style="text-align:center;padding:55px 15px 10px"><h2 id="profileName">Lievin Njinga 👑</h2><p style="color:#aaa">@LievinConnect</p><p>Rêver • Créer • Partager • Réussir 💪</p><div style="display:flex;justify-content:center;gap:25px;margin:12px 0"><div><b>248</b><br><span style="font-size:12px;color:#aaa">Publications</span></div><div><b>12,5K</b><br><span style="font-size:12px;color:#aaa">Abonnés</span></div><div><b>382</b><br><span style="font-size:12px;color:#aaa">Abonnements</span></div></div><button class="btn btn-blue" style="background:#2563eb">Modifier le profil</button></div>
+<div class="tab"><button class="on">Publications</button><button>Vidéos</button><button>Photos</button><button>À propos</button></div>
+<div class="premium-card"><h3>👑 Passe Premium</h3><p style="font-size:13px;margin:8px 0">✅ Profil vérifié et badge<br>✅ Plus de visibilité<br>✅ Envoyer des vidéos longues<br>✅ Accès aux fonctionnalités avancées<br>✅ Support prioritaire</p><button class="btn" style="background:#f97316;color:white">Passer en Premium 👑</button><p style="margin-top:10px">💚 Rejoindre notre communauté WhatsApp pour ne rien manquer !</p></div>
 </div>
-<div class="phone hidden" id="screen-messages"><div class="top"><div class="logo">Messages</div><span>🔍</span></div><div style="padding:0 15px"><input placeholder="Rechercher un contact..." style="background:#1e293b;border:none;color:white"><div class="post" style="background:#0f172a;color:white">Aucun message.<br>Quand un vrai ami te parle, ça apparaîtra ici.</div></div></div>
-<div class="phone hidden" id="screen-discover"><div class="top"><div class="logo">Découvrir</div></div><div style="padding:0 15px"><input placeholder="Rechercher..." style="background:#1e293b;border:none;color:white"><div class="premium" style="text-align:center"><h3>Reste connecté avec LIEVIN CONNECT</h3><button class="btn" style="background:white;color:black">Voir plus ›</button></div></div></div>
-<div class="phone hidden" id="screen-calls"><div class="top"><div class="logo">Appels</div><span>Audio | Vidéo</span></div><div style="padding:0 15px"><div class="post" style="background:#0f172a;color:white;text-align:center">Aucun appel.<br>Appelle un vrai ami quand il est en ligne.</div></div></div>
+
+<!-- 6. MESSAGES COMME TA PHOTO -->
+<div class="phone hidden" id="screen-messages">
+<div class="top"><h2>Messages</h2><span>✏️</span></div>
+<div style="padding:0 12px"><input placeholder="🔍 Rechercher un contact..." style="background:#1e293b;border:none;color:white"></div>
+<div class="tab"><button class="on">Tous</button><button>Groupes</button><button>Demandes <span style="background:red;color:white;border-radius:50%;padding:1px 6px">1</span></button></div>
+<div id="msgList">
+<div class="msg"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><b>Sarah Mbuyi</b><br><span style="font-size:12px;color:#666">OK, à tout à l'heure</span></div><span style="margin-left:auto;font-size:11px;color:#888">14:25</span></div>
+<div class="msg"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><b>Junior Kalonda</b><br><span style="font-size:12px;color:#666">Bien reçu frère 🔥</span></div><div class="badge">2</div></div>
+<div class="msg"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"><div><b>Merveille K.</b><br><span style="font-size:12px;color:#666">Merci beaucoup</span></div><span style="margin-left:auto;font-size:11px;color:#888">12:30</span></div>
+<div class="msg"><img src="https://images.unsplash.com/photo-1500648767791-00dcc4ad15f0?w=200"><div><b>Grâce Tshibangu</b><br><span style="font-size:12px;color:#666">D'accord</span></div><span style="margin-left:auto;font-size:11px;color:#888">11:20</span></div>
+<div class="msg"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"><div><b>Amour RDC</b><br><span style="font-size:12px;color:#666">À bientôt ❤️</span></div><span style="margin-left:auto;font-size:11px;color:#888">Hier</span></div>
+</div>
+</div>
+
+<!-- 7. DECOUVRIR COMME TA PHOTO -->
+<div class="phone hidden" id="screen-discover">
+<div class="top"><h2>Découvrir</h2></div>
+<div style="padding:0 12px"><input placeholder="🔍 Rechercher sur LIEVIN Connect..." style="background:#1e293b;border:none;color:white"></div>
+<div class="tab"><button class="on">Pour toi</button><button>Tendances</button><button>Suivis</button></div>
+<div style="margin:10px 12px;border-radius:20px;overflow:hidden;position:relative"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600" style="width:100%;height:350px;object-fit:cover"><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:15px"><h3>Reste connecté avec LIEVIN CONNECT</h3><button class="btn btn-outline" style="margin-top:10px">Voir plus ›</button></div></div>
+</div>
+
+<!-- 8. APPELS COMME TA PHOTO -->
+<div class="phone hidden" id="screen-calls">
+<div class="top"><h2>Appels</h2></div>
+<div class="tab"><button class="on">Audio</button><button>Vidéo</button></div>
+<div class="call"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><b>Sarah Mbuyi</b><br><span style="font-size:12px;color:green">● En ligne</span></div><span style="margin-left:auto;font-size:20px">📞</span></div>
+<div class="call"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><b>Junior Kalonda</b><br><span style="font-size:12px;color:green">● En ligne</span></div><span style="margin-left:auto;font-size:20px">📞</span></div>
+<div class="call"><img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"><div><b>Merveille K.</b><br><span style="font-size:12px;color:#888">Appel manqué</span></div><span style="margin-left:auto;font-size:20px">📞</span></div>
+<div class="call"><img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc4ad15f0?w=200"><div><b>Destiny Tshisola</b><br><span style="font-size:12px;color:#888">En ligne</span></div><span style="margin-left:auto;font-size:20px">📞</span></div>
+<div style="margin:15px 12px"><button class="btn btn-green">📞 Appeler</button></div>
+</div>
+
+<!-- 9. PREMIUM -->
+<div class="phone hidden" id="screen-premium">
+<div style="text-align:center;padding:30px 20px"><div style="font-size:40px">👑</div><h2>LIEVIN CONNECT +<br>Passe Premium</h2><p style="color:#aaa">Profite de plus d'avantages !</p></div>
+<div class="premium-card"><p>✅ Profil vérifié et badge<br>✅ Plus de visibilité<br>✅ Envoyer des vidéos longues<br>✅ Accès aux fonctionnalités avancées<br>✅ Support prioritaire</p><button class="btn" style="background:#f97316;color:white;margin-top:12px">Passer en Premium 👑</button><p style="margin-top:15px">💚 Rejoindre notre communauté WhatsApp pour ne rien manquer !</p></div>
+<div style="text-align:center;padding:15px"><b>LIEVIN CONNECT</b><br><span style="font-size:12px;color:#aaa">Plus qu'un réseau... une famille ❤️</span></div>
+</div>
+
 <div class="bottom" id="bottomNav" style="display:none">
-<button onclick="goProtected('feed')">🏠<br>Accueil</button><button onclick="goProtected('discover')">🔍<br>Découvrir</button><button onclick="goProtected('feed')" style="background:#3b82f6;color:white;width:45px;height:45px;border-radius:50%;font-size:20px">+</button><button onclick="goProtected('messages')">💬<br>Messages</button><button onclick="goProtected('profile')">👤<br>Profil</button>
+<button onclick="goProtected('feed')">🏠<br>Accueil</button><button onclick="goProtected('discover')">🔍<br>Découvrir</button><button onclick="goProtected('feed')" style="background:#7c3aed;color:white;width:46px;height:46px;border-radius:50%;font-size:22px;margin-top:-18px">+</button><button onclick="goProtected('messages')">💬<br>Messages</button><button onclick="goProtected('profile')">👤<br>Profil</button>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -80,14 +150,14 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig); const auth = getAuth(app);
 let isLogged = false;
 onAuthStateChanged(auth,(u)=>{ isLogged = !!u; if(!u){ showScreen('splash'); } });
-window.doSignup = async () => { const e=document.getElementById('signEmail').value; const p=document.getElementById('signPass').value; const n=document.getElementById('signName').value; if(!e||!p||!n){document.getElementById('signMsg').innerText='Remplis tout !';return;} try{ await createUserWithEmailAndPassword(auth,e,p); localStorage.setItem('lc_name',n); document.getElementById('profileName').innerText=n+' 👑'; document.getElementById('signMsg').style.color='green'; document.getElementById('signMsg').innerText='Compte créé ! Bienvenue '+n; setTimeout(()=>showScreen('feed'),1000);}catch(err){document.getElementById('signMsg').innerText=err.message;} };
-window.doLogin = async () => { const e=document.getElementById('loginEmail').value; const p=document.getElementById('loginPass').value; try{ const u=await signInWithEmailAndPassword(auth,e,p); document.getElementById('profileName').innerText=(localStorage.getItem('lc_name')||u.user.email)+' 👑'; showScreen('feed'); }catch(err){document.getElementById('loginMsg').innerText='Email ou mot de passe incorrect. Ce compte n\'existe pas.';} };
+window.doSignup = async () => { const e=document.getElementById('signEmail').value; const p=document.getElementById('signPass').value; const n=document.getElementById('signName').value; if(!e||!p||!n){document.getElementById('signMsg').innerText='Remplis tout !';return;} try{ await createUserWithEmailAndPassword(auth,e,p); localStorage.setItem('lc_name',n); document.getElementById('profileName').innerText=n+' 👑'; document.getElementById('signMsg').style.color='green'; document.getElementById('signMsg').innerText='Compte créé ! Bienvenue '+n; setTimeout(()=>showScreen('feed'),1000);}catch(err){ if(err.message.includes('email-already')) document.getElementById('signMsg').innerText='Ce compte existe déjà. Appuie sur J\'ai déjà un compte.'; else document.getElementById('signMsg').innerText=err.message; } };
+window.doLogin = async () => { const e=document.getElementById('loginEmail').value; const p=document.getElementById('loginPass').value; try{ const u=await signInWithEmailAndPassword(auth,e,p); document.getElementById('profileName').innerText=(localStorage.getItem('lc_name')||'Lievin Njinga')+' 👑'; showScreen('feed'); }catch(err){document.getElementById('loginMsg').innerText='Email ou mot de passe incorrect. Mets ton email, pas ton numéro.';} };
 window.logout = async () => { await signOut(auth); isLogged=false; showScreen('splash'); };
-window.goProtected = (page) => { if(!isLogged){ alert('🔒 Connexion obligatoire ! Crée un vrai compte pour entrer.'); showScreen('login'); return; } showScreen(page); };
+window.goProtected = (page) => { if(!isLogged){ alert('🔒 Connexion obligatoire !'); showScreen('login'); return; } showScreen(page); };
 </script>
 <script>
-function showScreen(name){ ['splash','login','signup','feed','profile','messages','discover','calls'].forEach(s=>{ const el=document.getElementById('screen-'+s); if(el) el.classList.add('hidden'); }); const t=document.getElementById('screen-'+name); if(t) t.classList.remove('hidden'); const nav=document.getElementById('bottomNav'); nav.style.display=['feed','profile','messages','discover','calls'].includes(name)?'flex':'none'; window.scrollTo(0,0); }
-function addPost(){ const txt=document.getElementById('postText').value; if(!txt) return; const name=localStorage.getItem('lc_name')||'Membre vérifié'; const div=document.createElement('div'); div.className='post'; div.innerHTML='<b>'+name+' ✅</b><p>'+txt+'</p><p>❤️ 0</p>'; document.getElementById('posts').prepend(div); document.getElementById('postText').value=''; }
+function showScreen(name){ ['splash','login','signup','feed','profile','messages','discover','calls','premium'].forEach(s=>{ const el=document.getElementById('screen-'+s); if(el) el.classList.add('hidden'); }); const t=document.getElementById('screen-'+name); if(t) t.classList.remove('hidden'); const nav=document.getElementById('bottomNav'); nav.style.display=['feed','profile','messages','discover','calls','premium'].includes(name)?'flex':'none'; window.scrollTo(0,0); }
+function addPost(){ const txt=document.getElementById('postText').value; if(!txt) return; const name=localStorage.getItem('lc_name')||'Lievin Njinga'; const div=document.createElement('div'); div.className='post'; div.innerHTML='<div style="display:flex;gap:10px;align-items:center"><img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><div><b>'+name+' ✅</b><br><span style="font-size:12px;color:#666">À l\'instant • 🌍</span></div></div><p style="margin:10px 0">'+txt+'</p><p>❤️ 0 &nbsp; 💬 0 &nbsp; ↗️ Partager</p>'; document.getElementById('posts').prepend(div); document.getElementById('postText').value=''; }
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                     </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </html>
