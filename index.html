@@ -1,6 +1,219 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152b">
+<title>LIEVIN CONNECT</title>
+<style>
+:root {
+  --blue:#397bff;
+  --purple:#9255f6;
+  --bg:#0e1225;
+  --card:#191f39;
+  --muted:#b7bfd9;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(145deg,#11172f,#211642);
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+main {
+  width:min(100% - 28px,760px);
+  margin:35px auto;
+}
+.card {
+  background:var(--card);
+  border:1px solid #384166;
+  border-radius:22px;
+  padding:24px;
+  margin:16px 0;
+}
+.brand {font-size:24px;font-weight:800}
+.brand b {color:#9b78ff}
+.sub,small {color:var(--muted)}
+h1 {font-size:26px}
+input,textarea {
+  width:100%;
+  padding:14px;
+  margin:7px 0 14px;
+  border:1px solid #465071;
+  border-radius:12px;
+  background:#10162b;
+  color:white;
+  font-size:16px;
+}
+button {
+  padding:13px 16px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:white;
+  font-weight:bold;
+  font-size:15px;
+  margin:5px 4px 5px 0;
+}
+button.alt {background:#303956}
+button:disabled {opacity:.6}
+.hidden {display:none!important}
+.msg {min-height:20px;color:#ffb7c2;font-size:14px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.service {
+  background:#222b4b;
+  border:1px solid #465071;
+  border-radius:14px;
+  padding:18px;
+}
+.service strong {display:block;margin:7px 0}
+.post {
+  border-top:1px solid #465071;
+  padding:12px 0;
+  white-space:pre-wrap;
+}
+@media(min-width:600px) {
+  .grid {grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="auth" class="card">
+  <div class="brand">🌐 LIEVIN <b>CONNECT</b></div>
+  <p class="sub">Plus qu’un réseau, une planète connectée.</p>
+
+  <div id="login">
+    <h1>Bienvenue</h1>
+    <p class="sub">Connecte-toi à ton compte.</p>
+
+    <label for="email">Adresse e-mail</label>
+    <input id="email" type="email" autocomplete="email"
+      placeholder="exemple@email.com">
+
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password"
+      autocomplete="current-password" placeholder="Mot de passe">
+
+    <button id="loginBtn">Se connecter</button>
+    <button class="alt" id="toSignup">Créer un compte</button>
+    <button class="alt" id="resetBtn">Mot de passe oublié</button>
+    <p id="loginMsg" class="msg"></p>
+  </div>
+
+  <div id="signup" class="hidden">
+    <h1>Créer un compte</h1>
+
+    <label for="name">Nom à afficher</label>
+    <input id="name" autocomplete="name" maxlength="40"
+      placeholder="Ton nom">
+
+    <label for="newEmail">Adresse e-mail</label>
+    <input id="newEmail" type="email" autocomplete="email"
+      placeholder="exemple@email.com">
+
+    <label for="newPassword">Mot de passe (6 caractères minimum)</label>
+    <input id="newPassword" type="password"
+      autocomplete="new-password" minlength="6"
+      placeholder="Choisis un mot de passe">
+
+    <button id="signupBtn">Créer mon compte</button>
+    <button class="alt" id="toLogin">Retour</button>
+    <p id="signupMsg" class="msg"></p>
+  </div>
+</section>
+
+<section id="home" class="hidden">
+
+  <header class="card">
+    <div class="brand">LIEVIN <b>CONNECT</b></div>
+    <p>Bienvenue, <strong id="username">Utilisateur</strong> !</p>
+    <button class="alt" id="logoutBtn">Déconnexion</button>
+  </header>
+
+  <section class="card">
+    <h1>Tous tes services</h1>
+
+    <div class="grid">
+      <div class="service">🌐
+        <strong>LIEVIN SOCIAL</strong>
+        <small>Publications</small>
+      </div>
+
+      <div class="service">💬
+        <strong>MESSENGER</strong>
+        <small>Messagerie bientôt disponible</small>
+      </div>
+
+      <div class="service">📞
+        <strong>LIEVIN CALL</strong>
+        <small>Appels bientôt disponibles</small>
+      </div>
+
+      <div class="service">🔴
+        <strong>LIEVIN LIVE</strong>
+        <small>Direct bientôt disponible</small>
+      </div>
+
+      <div class="service">✨
+        <strong>LIEVIN AI</strong>
+        <small>Assistant bientôt disponible</small>
+      </div>
+
+      <div class="service">🛍️
+        <strong>LIEVIN MARKET</strong>
+        <small>Marché bientôt disponible</small>
+      </div>
+
+      <div class="service">👥
+        <strong>COMMUNITIES</strong>
+        <small>Groupes bientôt disponibles</small>
+      </div>
+
+      <div class="service">💎
+        <strong>PREMIUM</strong>
+        <small>Options payantes à venir</small>
+      </div>
+
+      <div class="service">👤
+        <strong>MON PROFIL</strong>
+        <small>Compte utilisateur</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Publier une actualité</h2>
+
+    <textarea id="postText" rows="3" maxlength="500"
+      placeholder="Quoi de neuf ?"></textarea>
+
+    <button id="publishBtn">Publier</button>
+    <p id="postMsg" class="msg"></p>
+
+    <div id="posts">
+      <small>Les publications apparaîtront ici.</small>
+    </div>
+  </section>
+
+  <p class="sub">
+    Version de démonstration : inscription et connexion Firebase.
+    Les autres services restent à développer.
+  </p>
+</section>
+</main>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
   getAuth,
@@ -8,7 +221,8 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  updateProfile
+  updateProfile,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -22,67 +236,144 @@ const firebaseConfig = {
   measurementId: "G-SLGYZV64NF"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = getAuth(initializeApp(firebaseConfig));
+const el = id => document.getElementById(id);
 
-let isLogged = false;
+el("toSignup").onclick = () => {
+  el("login").classList.add("hidden");
+  el("signup").classList.remove("hidden");
+};
 
-onAuthStateChanged(auth, user => {
-  isLogged = !!user;
+el("toLogin").onclick = () => {
+  el("signup").classList.add("hidden");
+  el("login").classList.remove("hidden");
+};
 
-  if (user) {
-    document.getElementById("profileName").innerText =
-      (user.displayName || "Utilisateur") + " 👑";
-    showScreen("feed");
-  } else {
-    showScreen("splash");
-  }
-});
+el("signupBtn").onclick = async () => {
+  const name = el("name").value.trim();
+  const email = el("newEmail").value.trim();
+  const password = el("newPassword").value;
+  const msg = el("signupMsg");
 
-window.doSignup = async () => {
-  const name = document.getElementById("signName").value.trim();
-  const email = document.getElementById("signEmail").value.trim();
-  const password = document.getElementById("signPass").value;
-  const msg = document.getElementById("signMsg");
+  msg.textContent = "";
 
   if (!name || !email || password.length < 6) {
-    msg.innerText = "Remplis tous les champs. 6 caractères minimum pour le mot de passe.";
+    msg.textContent =
+      "Remplis les champs et utilise au moins 6 caractères.";
+    return;
+  }
+
+  el("signupBtn").disabled = true;
+
+  try {
+    const cred = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(cred.user, {
+      displayName: name
+    });
+
+    msg.style.color = "#91f0b2";
+    msg.textContent = "Compte créé !";
+
+  } catch (e) {
+    msg.textContent =
+      e.code === "auth/email-already-in-use"
+      ? "Cette adresse possède déjà un compte."
+      : "Erreur : " + e.message;
+
+  } finally {
+    el("signupBtn").disabled = false;
+  }
+};
+
+el("loginBtn").onclick = async () => {
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  el("loginMsg").textContent = "";
+
+  if (!email || !password) {
+    el("loginMsg").textContent =
+      "Entre ton e-mail et ton mot de passe.";
+    return;
+  }
+
+  el("loginBtn").disabled = true;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+  } catch (e) {
+    el("loginMsg").textContent =
+      "Connexion impossible. Vérifie tes identifiants.";
+
+  } finally {
+    el("loginBtn").disabled = false;
+  }
+};
+
+el("resetBtn").onclick = async () => {
+  const email = el("email").value.trim();
+
+  if (!email) {
+    el("loginMsg").textContent =
+      "Entre ton adresse e-mail d’abord.";
     return;
   }
 
   try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
+    await sendPasswordResetEmail(auth, email);
 
-    await updateProfile(result.user, {
-      displayName: name
-    });
+    el("loginMsg").textContent =
+      "Si le compte existe, un e-mail de réinitialisation sera envoyé.";
 
-    msg.style.color = "green";
-    msg.innerText = "Compte créé avec succès !";
-
-  } catch (error) {
-    msg.innerText = error.code === "auth/email-already-in-use"
-      ? "Cette adresse possède déjà un compte."
-      : "Erreur : " + error.message;
+  } catch (e) {
+    el("loginMsg").textContent =
+      "Envoi impossible. Vérifie l’adresse.";
   }
 };
 
-window.doLogin = async () => {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPass").value;
-  const msg = document.getElementById("loginMsg");
+el("logoutBtn").onclick = () => signOut(auth);
 
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    msg.innerText = "";
-  } catch (error) {
-    msg.innerText = "Connexion impossible. Vérifie ton adresse et ton mot de passe.";
+onAuthStateChanged(auth, user => {
+  el("auth").classList.toggle("hidden", !!user);
+  el("home").classList.toggle("hidden", !user);
+
+  if (user) {
+    el("username").textContent =
+      user.displayName || user.email.split("@")[0];
   }
-};
+});
 
-window.logout = async () => {
-  await signOut(auth);
+el("publishBtn").onclick = () => {
+  const text = el("postText").value.trim();
+
+  if (!text) {
+    el("postMsg").textContent =
+      "Écris quelque chose avant de publier.";
+    return;
+  }
+
+  const article = document.createElement("div");
+  article.className = "post";
+
+  const author = document.createElement("strong");
+  author.textContent =
+    auth.currentUser?.displayName || "Utilisateur";
+
+  const body = document.createElement("p");
+  body.textContent = text;
+
+  article.append(author, body);
+  el("posts").prepend(article);
+
+  el("postText").value = "";
+  el("postMsg").textContent =
+    "Publication ajoutée à cette démonstration seulement.";
 };
 </script>
+</body>
+  </html>
+  
